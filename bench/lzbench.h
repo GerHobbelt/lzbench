@@ -229,7 +229,7 @@ static const compressor_desc_t comp_desc[] =
     { "lz4",        "lz4 1.10.0",              "LZ77",                        0,   0,    0,  BENCH_POOL_MT, lzbench_lz4_compress,        lzbench_lz4_decompress,        NULL,                    NULL },
     { "lz4fast",    "lz4 1.10.0 --fast",       "LZ77",                        1,  99,    0,  BENCH_POOL_MT, lzbench_lz4fast_compress,    lzbench_lz4_decompress,        NULL,                    NULL },
     { "lz4hc",      "lz4hc 1.10.0",            "LZ77",                        1,  12,    0,  BENCH_POOL_MT, lzbench_lz4hc_compress,      lzbench_lz4_decompress,        NULL,                    NULL },
-    { "lzav",       "lzav 5.19",               "LZ77",                        1,   2,    0,  BENCH_POOL_MT, lzbench_lzav_compress,       lzbench_lzav_decompress,       NULL,                    NULL },
+    { "lzav",       "lzav 5.20",               "LZ77",                        1,   2,    0,  BENCH_POOL_MT, lzbench_lzav_compress,       lzbench_lzav_decompress,       NULL,                    NULL },
     { "lzf",        "lzf 3.6",                 "LZ77",                        0,   1,    0,  BENCH_POOL_MT, lzbench_lzf_compress,        lzbench_lzf_decompress,        NULL,                    NULL },
     { "lzfse",      "lzfse 2017-03-08",        "LZ77 + FSE",                  0,   0,    0,  BENCH_POOL_MT, lzbench_lzfse_compress,      lzbench_lzfse_decompress,      lzbench_lzfse_init,      lzbench_lzfse_deinit },
     { "lzg",        "lzg 1.0.10",              "LZ77",                        1,   9,    0,  BENCH_POOL_MT, lzbench_lzg_compress,        lzbench_lzg_decompress,        NULL,                    NULL },
@@ -281,9 +281,9 @@ static const compressor_desc_t comp_desc[] =
     { "pulsar",     "pulsar 2.5.0",            "BWT + ANS",                   0,   0,    0,  BENCH_POOL_MT, lzbench_pulsar_compress,     lzbench_pulsar_decompress,     NULL,                    NULL },
     { "quicklz",    "quicklz 1.5.1 beta 7",    "LZ77",                        1,   3,    0,  BENCH_POOL_MT, lzbench_quicklz_compress,    lzbench_quicklz_decompress,    NULL,                    NULL },
     { "skim",       "skim 0.1.0",              "dictionary",                  0,   0,    0,  BENCH_POOL_MT, lzbench_skim_compress,       lzbench_skim_decompress,       lzbench_skim_init,       lzbench_skim_deinit },
-    { "slz_deflate","slz_deflate 1.3.1",       "LZ77 + Huffman",              1,   3,    2,  BENCH_POOL_MT, lzbench_slz_compress,        lzbench_slz_decompress,        NULL,                    NULL },
-    { "slz_gzip",   "slz_gzip 1.3.1",          "LZ77 + Huffman",              1,   3,    1,  BENCH_POOL_MT, lzbench_slz_compress,        lzbench_slz_decompress,        NULL,                    NULL },
-    { "slz_zlib",   "slz_zlib 1.3.1",          "LZ77 + Huffman",              1,   3,    0,  BENCH_POOL_MT, lzbench_slz_compress,        lzbench_slz_decompress,        NULL,                    NULL },
+    { "slz_deflate","slz_deflate 1.4-dev3",    "LZ77 + Huffman",              1,   3,    2,  BENCH_POOL_MT, lzbench_slz_compress,        lzbench_slz_decompress,        NULL,                    NULL },
+    { "slz_gzip",   "slz_gzip 1.4-dev3",       "LZ77 + Huffman",              1,   3,    1,  BENCH_POOL_MT, lzbench_slz_compress,        lzbench_slz_decompress,        NULL,                    NULL },
+    { "slz_zlib",   "slz_zlib 1.4-dev3",       "LZ77 + Huffman",              1,   3,    0,  BENCH_POOL_MT, lzbench_slz_compress,        lzbench_slz_decompress,        NULL,                    NULL },
     { "snappy",     "snappy 1.3.1",            "LZ77",                        0,   0,    0,  BENCH_POOL_MT, lzbench_snappy_compress,     lzbench_snappy_decompress,     NULL,                    NULL },
     { "tamp",       "tamp 2.3.0",              "LZ77",                        8,  15,    0,  BENCH_POOL_MT, lzbench_tamp_compress,       lzbench_tamp_decompress,       lzbench_tamp_init,       lzbench_tamp_deinit },
     { "tornado",    "tornado 0.6a",            "LZ77 (+ Huffman/arithmetic)", 1,  16,    0,   NO_THREADING, lzbench_tornado_compress,    lzbench_tornado_decompress,    NULL,                    NULL },
@@ -291,16 +291,16 @@ static const compressor_desc_t comp_desc[] =
     { "ucl_nrv2d",  "ucl_nrv2d 1.03",          "LZ77",                        1,   9,    0,  BENCH_POOL_MT, lzbench_ucl_nrv2d_compress,  lzbench_ucl_nrv2d_decompress,  NULL,                    NULL },
     { "ucl_nrv2e",  "ucl_nrv2e 1.03",          "LZ77",                        1,   9,    0,  BENCH_POOL_MT, lzbench_ucl_nrv2e_compress,  lzbench_ucl_nrv2e_decompress,  NULL,                    NULL },
     { "wflz",       "wflz 2015-09-16",         "LZ77",                        0,   0,    0,  BENCH_POOL_MT, lzbench_wflz_compress,       lzbench_wflz_decompress,       lzbench_wflz_init,       lzbench_wflz_deinit }, // SEGFAULT on decompression with gcc 4.9+ -O3 on Ubuntu
-    { "wlz4",       "wlz4 1.1.0",              "LZ77",                        0,   0,    0,  BENCH_POOL_MT, lzbench_wlz4_compress,       lzbench_wlz4_decompress,       lzbench_wlz4_init,       lzbench_wlz4_deinit, 0x7FFFFF00 },
-    { "wlz4fast",   "wlz4 1.1.0 --fast",       "LZ77",                        1,  99,    0,  BENCH_POOL_MT, lzbench_wlz4fast_compress,   lzbench_wlz4_decompress,       lzbench_wlz4_init,       lzbench_wlz4_deinit, 0x7FFFFF00 },
-    { "wlz4hc",     "wlz4hc 1.1.0",            "LZ77",                        0,  12,    0,  BENCH_POOL_MT, lzbench_wlz4hc_compress,     lzbench_wlz4_decompress,       lzbench_wlz4_init,       lzbench_wlz4_deinit, 0x7FFFFF00 },
-    { "wzip",       "wzip 1.1.0",              "LZ77 + Huffman",              0,  13,    0, FULL_THREADING, lzbench_wzip_compress,       lzbench_wzip_decompress,       NULL,                    NULL,                0x7EEEE000 },
+    { "wlz4",       "wlz4 1.3.0",              "LZ77",                        0,   0,    0,  BENCH_POOL_MT, lzbench_wlz4_compress,       lzbench_wlz4_decompress,       lzbench_wlz4_init,       lzbench_wlz4_deinit, 0x7FFFFF00 },
+    { "wlz4fast",   "wlz4 1.3.0 --fast",       "LZ77",                        1,  99,    0,  BENCH_POOL_MT, lzbench_wlz4fast_compress,   lzbench_wlz4_decompress,       lzbench_wlz4_init,       lzbench_wlz4_deinit, 0x7FFFFF00 },
+    { "wlz4hc",     "wlz4hc 1.3.0",            "LZ77",                        0,  12,    0,  BENCH_POOL_MT, lzbench_wlz4hc_compress,     lzbench_wlz4_decompress,       lzbench_wlz4_init,       lzbench_wlz4_deinit, 0x7FFFFF00 },
+    { "wzip",       "wzip 1.3.0",              "LZ77 + Huffman",              0,  13,    0, FULL_THREADING, lzbench_wzip_compress,       lzbench_wzip_decompress,       NULL,                    NULL,                0x7EEEE000 },
     { "xz",         "xz 5.8.4",                "LZ77 + range",                0,   9,    0, FULL_THREADING, lzbench_xz_compress,         lzbench_xz_decompress,         NULL,                    NULL },
     { "yalz77",     "yalz77 2022-07-06",       "LZ77",                        1,  12,    0,  BENCH_POOL_MT, lzbench_yalz77_compress,     lzbench_yalz77_decompress,     NULL,                    NULL },
     { "yappy",      "yappy 2014-03-22",        "LZ77",                        1,  12,    0,   NO_THREADING, lzbench_yappy_compress,      lzbench_yappy_decompress,      lzbench_yappy_init,      NULL },
     { "zlib",       "zlib 1.3.2",              "LZ77 + Huffman",              1,   9,    0,  BENCH_POOL_MT, lzbench_zlib_compress,       lzbench_zlib_decompress,       NULL,                    NULL },
     { "zlib-ng",    "zlib-ng 2.3.3",           "LZ77 + Huffman",              1,   9,    0,  BENCH_POOL_MT, lzbench_zlib_ng_compress,    lzbench_zlib_ng_decompress,    NULL,                    NULL },
-    { "zlib-turbo", "zlib-turbo 1.0.1",        "LZ77 + Huffman",              1,  12,    0, FULL_THREADING, lzbench_zlib_turbo_compress, lzbench_zlib_turbo_decompress, NULL,                    NULL },
+    { "zlib-turbo", "zlib-turbo 1.1.0",        "LZ77 + Huffman",              1,  12,    0, FULL_THREADING, lzbench_zlib_turbo_compress, lzbench_zlib_turbo_decompress, NULL,                    NULL },
     { "zling",      "zling 2018-10-12",        "ROLZ + Huffman",              0,   4,    0,  BENCH_POOL_MT, lzbench_zling_compress,      lzbench_zling_decompress,      NULL,                    NULL },
     { "zpaq",       "zpaq 7.15",               "LZ77, BWT or CM",             1,   5,    0,  BENCH_POOL_MT, lzbench_zpaq_compress,       lzbench_zpaq_decompress,       NULL,                    NULL },
     { "zstd",       "zstd 1.5.7",              "LZ77 + FSE/Huffman",          1,  22,    0, FULL_THREADING, lzbench_zstd_compress,       lzbench_zstd_decompress,       lzbench_zstd_init,       lzbench_zstd_deinit },
@@ -363,7 +363,7 @@ static const alias_desc_t alias_desc[] =
     { "FAST", "Refers to compressors capable of achieving compression speeds exceeding 100 MB/s (default alias).",
               "memcpy/brieflz,1,3/brotli,0,2/density/fastlz/gobrrr,0,2/kanzi,1,2/libdeflate,1,3/lizard,10,11,12,20,22,30,32,40,42/lz4/" \
               "lz4fast,3,9,17/lz4hc,1/lzav,1/lzf/lzjb/lzo1,1/lzo1a/lzo1b,1,3,6,9,99/lzo1c,1,3,6,9,99/lzo1f,1/lzo1x,1,11,12,15/lzo1y,1/" \
-              "lzsse4fast/mbrotli,0,2/memlz/misa77,-1,0/misa77_safe,-1,0/quicklz,1,2/skim/slz_gzip/snappy/yalz77,1/zlib-ng,1/" \
+              "lzsse4fast/mbrotli,0,2/memlz/misa77,-1,0/misa77_safe,-1,0/quicklz,1,2/skim/slz_deflate/snappy/yalz77,1/zlib-ng,1/" \
               "zstd,1,2,3,4,5/zstd_fast,-5,-3,-1/zxc,1,3" },
     // CI uses LZ + LZ+ENTROPY + SYMMETRIC for single-threaded testing
     // LZ: LZ codecs, or levels of them, without an entropy coder
@@ -377,7 +377,7 @@ static const alias_desc_t alias_desc[] =
     { "LZ+ENTROPY", "Represents LZ-based compressors with an entropy coder (Huffman, FSE/ANS or range coding).",
               "memcpy/aceapex,1,2/brotli,0,2,5,8,11/fastlzma2,1,3,5,8,10/gobrrr,0,2,5,8,11/kanzi,2,3,4/libdeflate,1,3,6,9,12/" \
               "lizard,30,32,35,39,40,42,45,49/lzfse/lzham,0,1/lzlib,0,3,6,9/lzma,0,2,4,6,9/mbrotli,0,2,5,8,11/" \
-              "mzstd_fast,-5,-3,-1/mzstd,1,2,5,8,11,15,18,22/slz_gzip/tornado,6,11,16/wzip,0,1,3,5,9,11,13/xz,1,3,5,7,9/" \
+              "mzstd_fast,-5,-3,-1/mzstd,1,2,5,8,11,15,18,22/slz_deflate/slz_gzip/tornado,6,11,16/wzip,0,1,3,5,9,11,13/xz,1,3,5,7,9/" \
               "zlib,1,6,9/zlib-ng,1,6,9/zlib-turbo,1,6,9,12/zling,0,2,4/zstd_fast,-5,-3,-1/zstd,1,2,5,8,11,15,18,22/zxc,1,3,6" },
     { "SYMMETRIC", "Includes compressors with similar compression and decompression speeds.",
               "memcpy/bsc1/bsc4/bsc5/bzip2,1,5,9/bzip3,1,5,9/density,1,2,3/kanzi,5,6,7,8,9/lbzip2,1,5,9/ppmd8,1,4,9/pulsar/skim/zpaq,5" },
@@ -390,7 +390,7 @@ static const alias_desc_t alias_desc[] =
               "lzo1,1/lzo1a,1/lzo1b,1/lzo1c,1/lzo1f,1/lzo1x,1/lzo1y,1/lzo1z/lzo2a/lzsse2,1/lzsse4fast/lzsse4,1/lzsse8,1/lzvn/memlz/" \
               "misa77,0/misa77_safe,0/quicklz,1/snappy/tamp,8/ucl_nrv2b,1/ucl_nrv2d,1/ucl_nrv2e,1/wlz4fast,99/wlz4hc,0/yalz77,1/zpaq,1/" \
 /* LZ+ENTROPY */ "aceapex,3/brotli,0/fastlzma2,1/gobrrr,0/libdeflate,1/lzfse/lzham,0/lzlib,0/lzma,0/mbrotli,0/mzstd_fast,-5/mzstd,1/" \
-              "slz_gzip,1/wzip,0/xz,0/zlib,1/zlib-ng,1/zlib-turbo,1/zling,0/zstd_fast,-5/zstd,1/zxc,1/" \
+              "slz_deflate,1/wzip,0/xz,0/zlib,1/zlib-ng,1/zlib-turbo,1/zling,0/zstd_fast,-5/zstd,1/zxc,1/" \
   /* SYMMETR */ "bsc1/bzip2,1/bzip3,1/density,1/lbzip2,1/ppmd8,1/skim" },
     { "SLOW", "Lists very slow compressors.",
               "memcpy/glza" },
