@@ -78,8 +78,8 @@ sources, the Notes column says so.
 | [lbzip2 2.6.5](https://github.com/caius72/lbzip2) | 2026-08-18 | bzip2 format; benchmarked single-threaded |
 | [libdeflate v1.26](https://github.com/ebiggers/libdeflate) | 2026-08-22 | |
 | [lizard v2.1](https://github.com/inikep/lizard) | 2025-01-26 | |
-| [lz4/lz4hc v1.10.0](https://github.com/lz4/lz4) | 2024-07-21 | |
-| [lzav 5.20](https://github.com/avaneev/lzav) | 2026-10-26 | |
+| [lz4/lz4hc/lz4frame v1.11.0](https://github.com/lz4/lz4) | 2026-11-04 | lz4frame: frame format, 4 MB independent blocks, multithreaded compression with `-I#` |
+| [lzav 7.1](https://github.com/avaneev/lzav) | 2026-11-04 | |
 | [lzf 3.6](http://software.schmorp.de/pkg/liblzf.html) | 2014-03-13 | |
 | [lzfse/lzvn 1.0](https://github.com/lzfse/lzfse) | 2017-03-08 | |
 | [lzg 1.0.10](https://github.com/mbitsnbites/liblzg) | 2018-11-29 | |
@@ -89,10 +89,10 @@ sources, the Notes column says so.
 | [lzma v26.03](http://7-zip.org) | 2026-09-03 | |
 | [lzo 2.10](http://www.oberhumer.com/opensource/lzo) | 2017-03-01 | |
 | [lzsse 2019-04-18 (1847c3e827)](https://github.com/ConorStokes/LZSSE) | 2019-04-18 | 64-bit x86 only — requires SSE4.1 (Windows: MinGW-w64 only); lzsse8fast has a [bug](https://github.com/ConorStokes/LZSSE/issues/14) |
-| [mbrotli 0.5.15](https://github.com/M-Compressors/mbrotli) | 2026-10-14 | Requires the Rust toolchain 1.89+ (skipped for 32-bit, cross-compiled and Windows builds). Built through the `mbrotli-ffi` C ABI; manifests trimmed in lzbench (no dev-dependencies, rlib only) |
+| [mbrotli 0.5.20](https://github.com/M-Compressors/mbrotli) | 2026-11-01 | Requires the Rust toolchain 1.89+ (skipped for 32-bit, cross-compiled and Windows builds). Built through the `mbrotli-ffi` C ABI; manifests trimmed in lzbench (no dev-dependencies, rlib only) |
 | [memlz 0.5 beta](https://github.com/rrrlasse/memlz) | 2026-09-24 | Patched in lzbench: SSE4.2 target attribute also applied for MinGW (`memlz.h`) |
 | [misa77 0.6.0](https://github.com/welcome-to-the-sunny-side/misa77) | 2026-07-30 | Little-endian 64-bit only — needs a C++20 compiler (GCC 10+, Clang 12+); skipped automatically |
-| [mzstd 0.2.5](https://github.com/M-Compressors/mzstd) | 2026-10-15 | Requires the Rust toolchain 1.89+ (skipped for 32-bit, cross-compiled and Windows builds). Built through the `mzstd-ffi` C ABI; manifests trimmed in lzbench (no dev-dependencies, rlib only) |
+| [mzstd 0.2.11](https://github.com/M-Compressors/mzstd) | 2026-11-03 | Requires the Rust toolchain 1.89+ (skipped for 32-bit, cross-compiled and Windows builds). Built through the `mzstd-ffi` C ABI; manifests trimmed in lzbench (no dev-dependencies, rlib only) |
 | [nvcomp 2.2.0](https://github.com/NVIDIA/nvcomp) | 2022-02-07 | CUDA only — built with `make ENABLE_CUDA=1`; not in the default CI matrix |
 | [openzl 0.2.3](https://openzl.org/) | 2026-07-28 | 64-bit only — upstream does not support 32-bit builds |
 | [ppmd8 26.03](http://7-zip.org) | 2026-09-03 | |
