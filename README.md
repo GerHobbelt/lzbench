@@ -61,10 +61,10 @@ sources, the Notes column says so.
 | Compressor | Last update | Notes |
 | :--- | :--- | :--- |
 | [aceapex 2.6.1](https://github.com/yasha1971-coder/aceapex) | 2026-11-03 | |
-| [aocl-compression 5.3.2](https://github.com/amd/aocl-compression/releases/tag/5.3.2) | 2026-08-20 | Disabled by default; enable with `make DONT_BUILD_AOCL=0`. Linux x86-64 only — AMD-optimized lz4/lz4hc/lzma/bzip2/snappy/zlib/zstd (compression prefixed `aocl-`); requires GNU binutils (`nm`, `objcopy`); license: BSD 3-Clause / MIT / NCSA |
+| [aocl-compression 6.0.0](https://github.com/amd/aocl-compression/releases/tag/6.0.0) | 2026-11-11 | Disabled by default; enable with `make DONT_BUILD_AOCL=0`. Linux x86-64 only — AMD-optimized lz4/lz4hc/lzma/bzip2/snappy/zlib/zstd (compression prefixed `aocl-`); requires GNU binutils (`nm`, `objcopy`); license: BSD 3-Clause / MIT / NCSA |
 | [brieflz 1.3.0](https://github.com/jibsen/brieflz) | 2020-02-15 | |
 | [brotli 1.2.0](https://github.com/google/brotli) | 2025-10-27 | |
-| [bsc 3.3.12](https://github.com/IlyaGrebnov/libbsc) | 2025-09-10 | Disabled on 32-bit ARM — multithreaded decompress faults (SIGBUS, lzbench#293) |
+| [bsc 3.4.0](https://github.com/IlyaGrebnov/libbsc) | 2026-10-21 | |
 | [bzip2 1.0.8](https://www.sourceware.org/bzip2/downloads.html) | 2019-07-13 | |
 | [bzip3 1.5.4](https://github.com/kspalaiologos/bzip3) | 2026-09-07 | |
 | [crush 1.0](https://sourceforge.net/projects/crush/) | 2013-07-01 | |
@@ -79,7 +79,7 @@ sources, the Notes column says so.
 | [libdeflate v1.26](https://github.com/ebiggers/libdeflate) | 2026-08-22 | |
 | [lizard v2.1](https://github.com/inikep/lizard) | 2025-01-26 | |
 | [lz4/lz4hc/lz4frame v1.11.0](https://github.com/lz4/lz4) | 2026-11-04 | lz4frame: frame format, 4 MB independent blocks, multithreaded compression with `-I#` |
-| [lzav 7.1](https://github.com/avaneev/lzav) | 2026-11-04 | |
+| [lzav 7.2](https://github.com/avaneev/lzav) | 2026-11-11 | |
 | [lzf 3.6](http://software.schmorp.de/pkg/liblzf.html) | 2014-03-13 | |
 | [lzfse/lzvn 1.0](https://github.com/lzfse/lzfse) | 2017-05-22 | |
 | [lzg 1.0.10](https://github.com/mbitsnbites/liblzg) | 2023-08-31 | |

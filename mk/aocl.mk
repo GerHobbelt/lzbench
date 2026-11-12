@@ -22,16 +22,16 @@ ifneq ($(DONT_BUILD_AOCL),1)
         override DONT_BUILD_AOCL := 1
     else ifeq (,$(shell command -v $(NM) 2>/dev/null))       # need binutils nm
         override DONT_BUILD_AOCL := 1
-    else ifeq (,$(wildcard $(SRC)lz/aocl-compression/api/api.cpp))  # AOCL source must be present
+    else ifeq (,$(wildcard $(SRC)misc/aocl-compression/api/api.cpp))  # AOCL source must be present
         override DONT_BUILD_AOCL := 1
-        $(info AOCL-Compression source not found at lz/aocl-compression - skipping AOCL build)
+        $(info AOCL-Compression source not found at misc/aocl-compression - skipping AOCL build)
     endif
 endif
 
 ifneq ($(DONT_BUILD_AOCL),1)
 
-AOCL_DIR = lz/aocl-compression
-AOCL_SRC = $(SRC)lz/aocl-compression
+AOCL_DIR = misc/aocl-compression
+AOCL_SRC = $(SRC)misc/aocl-compression
 AOCL_GEN = $(AOCL_SRC)/generated
 
 AOCL_BZIP2_OBJ = $(addprefix $(AOCL_DIR)/algos/bzip2/, \
@@ -82,7 +82,7 @@ AOCL_OBJS   := bench/aocl_codecs.o $(AOCL_ARCHIVE)
 AOCL_FLAGS  := -I$(AOCL_SRC)/api
 CLEAN_FILES += $(AOCL_RAW) $(AOCL_ARCHIVE)
 
-# Common flags mirror AOCL 5.3's Linux Release build. -fPIC replaces AOCL's
+# Common flags mirror AOCL 6.0's Linux Release build. -fPIC replaces AOCL's
 # -fpie since these objects go into a static archive (superset, link-safe).
 # -Werror (ENABLE_STRICT_WARNINGS) is intentionally kept out so third-party
 # warnings on newer compilers don't fail the build.
@@ -134,7 +134,7 @@ endif
 $(AOCL_DIR)/algos/zlib/crc32_x86_vpclmulqdq.o:             AOCL_ARCH = -mavx512f -mpclmul -mvpclmulqdq
 $(AOCL_DIR)/algos/zlib/zlib-ng/arch/x86/chunkset_avx512.o: AOCL_ARCH = -mavx512bw -mavx512f
 
-# GCC 15 scheduling workarounds from AOCL 5.3.2.
+# GCC >= 15 scheduling workarounds from AOCL 6.0.0.
 ifeq (1, $(shell [ "$(COMPILER)" = "gcc" ] && expr $(GCC_VERSION) \>= 150000))
 $(AOCL_DIR)/algos/zlib/zlib-ng/arch/x86/chunkset_avx512.o: AOCL_ARCH += -fno-schedule-insns2 -fno-code-hoisting
 $(AOCL_DIR)/algos/zstd/lib/decompress/zstd_decompress_block.o: AOCL_ARCH += -fno-schedule-insns -fno-tree-sink -fno-if-conversion
